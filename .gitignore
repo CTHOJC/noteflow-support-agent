@@ -1,0 +1,22 @@
+.venv/
+data/
+__pycache__/
+*.pyc
+
+# Eval outputs are generated files — don't commit new runs by default.
+# Exception: eval/results_noteflow-v1.json is the real 2026-11-17 run
+# (100% citations / 80% escalation) that README links to, so it is committed.
+eval/results_*.json
+!eval/results_noteflow-v1.json
+
+# Muse goal-workspace scaffolding, not part of the portfolio repo.
+GOAL.md
+agent_notes/
+briefs/
+crons/
+hidden_files/
+references/
+
+# Local secrets (none in the repo today; keep it that way).
+.env
+.env.local

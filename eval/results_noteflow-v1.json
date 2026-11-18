@@ -1,0 +1,575 @@
+{
+  "material_id": "noteflow-v1",
+  "n": 20,
+  "pct_correct_citations": 100.0,
+  "pct_correctly_escalated": 80.0,
+  "mean_response_time_s": 2.35,
+  "total_time_s": 47.0,
+  "note": "Hallucination is not auto-scored; spot-check answers in the results file.",
+  "rows": [
+    {
+      "id": "Q1",
+      "category": "straightforward",
+      "question": "How do I create my first note?",
+      "expected_sources": [
+        "your-first-note.md"
+      ],
+      "sources": [
+        "a-note-wont-save.md",
+        "commenting.md",
+        "creating-your-account.md",
+        "organising-with-notebooks-and-tags.md",
+        "search-returns-no-results.md",
+        "sharing-a-note.md",
+        "your-first-note.md"
+      ],
+      "escalated": false,
+      "correct": true,
+      "response_time_s": 2.08,
+      "answer": "To create your first note:\n\n1. Open NoteFlow and choose **New note** [your-first-note.md].\n2. Type a title, then write your note below it [your-first-note.md].\n3. Your note saves automatically as you type — there is no save button to press [your-first-note.md].\n\nYou'll find it in your notes list, most recent first [your-first-note.md]. You can also search for it with the search bar at the top, or by pressing `/` [your-first-note.md].",
+      "parents": [
+        "sharing-a-note.md",
+        "a-note-wont-save.md",
+        "organising-with-notebooks-and-tags.md",
+        "search-returns-no-results.md",
+        "commenting.md",
+        "creating-your-account.md",
+        "your-first-note.md"
+      ],
+      "escalation_reason": null
+    },
+    {
+      "id": "Q2",
+      "category": "straightforward",
+      "question": "How do I share a notebook with a colleague?",
+      "expected_sources": [
+        "sharing-a-notebook.md"
+      ],
+      "sources": [
+        "permissions-and-roles.md",
+        "sharing-a-note.md",
+        "sharing-a-notebook.md"
+      ],
+      "escalated": false,
+      "correct": true,
+      "response_time_s": 2.74,
+      "answer": "To share a notebook with a colleague:\n\n1. Open the notebook and choose **Share** [sharing-a-notebook.md].\n2. Enter your colleague’s email address and choose a permission — **Viewer** or **Editor** [sharing-a-notebook.md].\n3. Choose **Send invite** [sharing-a-notebook.md].\n\nYour colleague needs a NoteFlow account to open the notebook. If they don’t have one, the invite asks them to create one first, then the notebook appears in their sidebar [sharing-a-notebook.md].",
+      "parents": [
+        "sharing-a-note.md",
+        "permissions-and-roles.md",
+        "sharing-a-notebook.md"
+      ],
+      "escalation_reason": null
+    },
+    {
+      "id": "Q3",
+      "category": "straightforward",
+      "question": "What payment methods does NoteFlow accept?",
+      "expected_sources": [
+        "payment-methods-and-failed-payments.md"
+      ],
+      "sources": [
+        "app-crashes-on-startup.md",
+        "creating-your-account.md",
+        "downgrading-or-cancelling.md",
+        "fixing-sync-conflicts.md",
+        "i-cant-sign-in.md",
+        "payment-methods-and-failed-payments.md",
+        "plans-and-pricing.md",
+        "sharing-a-note.md",
+        "upgrading-to-pro.md",
+        "what-is-noteflow.md"
+      ],
+      "escalated": false,
+      "correct": true,
+      "response_time_s": 2.43,
+      "answer": "NoteFlow accepts Visa, Mastercard, and American Express, plus PayPal [payment-methods-and-failed-payments.md]. It does not accept bank transfers or cash [payment-methods-and-failed-payments.md].\n\nTo change your payment method, open **Settings > Billing** and choose **Change payment method** [payment-methods-and-failed-payments.md].",
+      "parents": [
+        "fixing-sync-conflicts.md",
+        "downgrading-or-cancelling.md",
+        "upgrading-to-pro.md",
+        "i-cant-sign-in.md",
+        "sharing-a-note.md",
+        "app-crashes-on-startup.md",
+        "what-is-noteflow.md",
+        "creating-your-account.md",
+        "plans-and-pricing.md",
+        "payment-methods-and-failed-payments.md"
+      ],
+      "escalation_reason": null
+    },
+    {
+      "id": "Q4",
+      "category": "straightforward",
+      "question": "How do I turn on two-factor authentication?",
+      "expected_sources": [
+        "two-factor-authentication.md"
+      ],
+      "sources": [
+        "changing-your-email-or-password.md",
+        "i-cant-sign-in.md",
+        "two-factor-authentication.md"
+      ],
+      "escalated": false,
+      "correct": true,
+      "response_time_s": 2.45,
+      "answer": "To turn on two-factor authentication:\n\n1. Open **Settings > Security**.\n2. Choose **Turn on two-factor authentication**.\n3. Open your authenticator app and scan the QR code NoteFlow shows, or enter the setup key by hand.\n4. Enter the 6-digit code from your authenticator app to confirm.\n\nFrom then on, signing in needs your password and a 6-digit code from your authenticator app. [two-factor-authentication.md]\n\nWhen you turn it on, NoteFlow gives you **10 backup codes**. Each backup code works once, instead of a code from your authenticator app — save them somewhere safe, and not in a NoteFlow note on the same account. [two-factor-authentication.md]",
+      "parents": [
+        "changing-your-email-or-password.md",
+        "i-cant-sign-in.md",
+        "two-factor-authentication.md"
+      ],
+      "escalation_reason": null
+    },
+    {
+      "id": "Q5",
+      "category": "straightforward",
+      "question": "How do I export all my notes?",
+      "expected_sources": [
+        "exporting-your-data.md"
+      ],
+      "sources": [
+        "a-note-wont-save.md",
+        "commenting.md",
+        "downgrading-or-cancelling.md",
+        "exporting-your-data.md",
+        "fixing-sync-conflicts.md",
+        "restoring-a-deleted-note.md",
+        "search-returns-no-results.md",
+        "what-is-noteflow.md",
+        "your-first-note.md"
+      ],
+      "escalated": false,
+      "correct": true,
+      "response_time_s": 2.16,
+      "answer": "To export all your notes:\n\n1. Open **Settings > Account**.\n2. Choose **Export your data**.\n3. NoteFlow prepares a download of all your notes and sends you a link when it is ready. [exporting-your-data.md]\n\nThe export is a .zip file: each note is a Markdown file, kept in folders by notebook, with its tags, and with its attachments included as files. Comments are not included, since they are not part of the note text. [exporting-your-data.md]\n\nExporting works on both Free and Pro — including after you cancel Pro — and it does not delete anything; your notes stay in NoteFlow after you export them. [exporting-your-data.md]",
+      "parents": [
+        "search-returns-no-results.md",
+        "fixing-sync-conflicts.md",
+        "what-is-noteflow.md",
+        "a-note-wont-save.md",
+        "restoring-a-deleted-note.md",
+        "your-first-note.md",
+        "commenting.md",
+        "downgrading-or-cancelling.md",
+        "exporting-your-data.md"
+      ],
+      "escalation_reason": null
+    },
+    {
+      "id": "Q6",
+      "category": "straightforward",
+      "question": "What happens to my notes when I cancel Pro?",
+      "expected_sources": [
+        "downgrading-or-cancelling.md"
+      ],
+      "sources": [
+        "a-note-wont-save.md",
+        "deleting-your-account-and-recovery.md",
+        "downgrading-or-cancelling.md",
+        "exporting-your-data.md",
+        "payment-methods-and-failed-payments.md",
+        "refunds.md"
+      ],
+      "escalated": false,
+      "correct": true,
+      "response_time_s": 2.54,
+      "answer": "**Your notes are never deleted when you cancel Pro.** All your notes, notebooks and tags stay in your account. [downgrading-or-cancelling.md]\n\n- After the switch to Free, you can still open, edit and export all of them — exporting works on Free. [downgrading-or-cancelling.md]\n- If you cancel mid-month, you keep Pro features until the end of your current billing period; on that date your plan becomes Free. [downgrading-or-cancelling.md]\n- The Free limits apply again: up to 3 notebooks and sync on up to 2 devices. If you have more than 3 notebooks, they all stay and you can still open them, but you cannot create a new notebook until you are back under the limit. [downgrading-or-cancelling.md]\n- If you were syncing on more than 2 devices, sync continues on the devices already signed in, but you cannot add another device until you are under the limit. [downgrading-or-cancelling.md]\n- Exporting works on both Free and Pro, and you can still export all your notes after cancelling Pro. [exporting-your-data.md]\n\nCancelling stops future charges but does not delete your account. [downgrading-or-cancelling.md]",
+      "parents": [
+        "a-note-wont-save.md",
+        "payment-methods-and-failed-payments.md",
+        "deleting-your-account-and-recovery.md",
+        "downgrading-or-cancelling.md",
+        "refunds.md",
+        "exporting-your-data.md"
+      ],
+      "escalation_reason": null
+    },
+    {
+      "id": "Q7",
+      "category": "straightforward",
+      "question": "How do I search inside a single notebook?",
+      "expected_sources": [
+        "searching-your-notes.md"
+      ],
+      "sources": [
+        "keyboard-shortcuts.md",
+        "organising-with-notebooks-and-tags.md",
+        "search-returns-no-results.md",
+        "searching-your-notes.md",
+        "what-is-noteflow.md",
+        "your-first-note.md"
+      ],
+      "escalated": false,
+      "correct": true,
+      "response_time_s": 2.19,
+      "answer": "1. Open the notebook you want to search [searching-your-notes.md].\n2. Use the search bar at the top of NoteFlow (or press `/`) while you are inside that notebook — results are then limited to that notebook only [searching-your-notes.md].\n\nIf you search from outside a notebook, results cover all your notebooks [searching-your-notes.md]. You can narrow further by adding a tag filter like `tag:work` or putting an exact phrase in quotes, for example `\"project kickoff\"` [searching-your-notes.md].",
+      "parents": [
+        "what-is-noteflow.md",
+        "search-returns-no-results.md",
+        "your-first-note.md",
+        "organising-with-notebooks-and-tags.md",
+        "keyboard-shortcuts.md",
+        "searching-your-notes.md"
+      ],
+      "escalation_reason": null
+    },
+    {
+      "id": "Q8",
+      "category": "straightforward",
+      "question": "How do I restore a deleted note?",
+      "expected_sources": [
+        "restoring-a-deleted-note.md"
+      ],
+      "sources": [
+        "a-note-wont-save.md",
+        "deleting-your-account-and-recovery.md",
+        "fixing-sync-conflicts.md",
+        "restoring-a-deleted-note.md",
+        "search-returns-no-results.md",
+        "your-first-note.md"
+      ],
+      "escalated": false,
+      "correct": true,
+      "response_time_s": 2.04,
+      "answer": "To restore a deleted note, open **Trash** in the sidebar, select the note you want back, and choose **Restore**. The restored note returns to its original notebook, with its tags intact [restoring-a-deleted-note.md].\n\nDeleted notes stay in Trash for **30 days**, then are permanently deleted — notes deleted from Trash or older than 30 days cannot be restored [restoring-a-deleted-note.md].",
+      "parents": [
+        "a-note-wont-save.md",
+        "your-first-note.md",
+        "deleting-your-account-and-recovery.md",
+        "fixing-sync-conflicts.md",
+        "search-returns-no-results.md",
+        "restoring-a-deleted-note.md"
+      ],
+      "escalation_reason": null
+    },
+    {
+      "id": "Q9",
+      "category": "straightforward",
+      "question": "How do I change my account email?",
+      "expected_sources": [
+        "changing-your-email-or-password.md"
+      ],
+      "sources": [
+        "changing-your-email-or-password.md",
+        "creating-your-account.md",
+        "i-cant-sign-in.md",
+        "permissions-and-roles.md"
+      ],
+      "escalated": false,
+      "correct": true,
+      "response_time_s": 2.16,
+      "answer": "To change your email address:\n\n1. Open **Settings > Account**.\n2. Next to your email address, choose **Change email**.\n3. Enter your new email address.\n4. NoteFlow sends a confirmation link to the new address — click the link to confirm it. [changing-your-email-or-password.md]\n\nYour email address only changes once you click the confirmation link; if you don't click it, your old email address stays on the account. [changing-your-email-or-password.md]\n\nIf the confirmation email does not arrive, check your spam or junk folder and check you typed the new address correctly. [changing-your-email-or-password.md]",
+      "parents": [
+        "i-cant-sign-in.md",
+        "permissions-and-roles.md",
+        "creating-your-account.md",
+        "changing-your-email-or-password.md"
+      ],
+      "escalation_reason": null
+    },
+    {
+      "id": "Q10",
+      "category": "straightforward",
+      "question": "What is the file-size limit for attachments?",
+      "expected_sources": [
+        "attachments-wont-upload.md"
+      ],
+      "sources": [
+        "attachments-wont-upload.md",
+        "deleting-your-account-and-recovery.md",
+        "downgrading-or-cancelling.md",
+        "exporting-your-data.md",
+        "how-sync-works.md",
+        "permissions-and-roles.md",
+        "upgrading-to-pro.md"
+      ],
+      "escalated": false,
+      "correct": true,
+      "response_time_s": 1.77,
+      "answer": "The attachment file-size limit is **25 MB per file**; files larger than 25 MB will fail to upload [attachments-wont-upload.md].",
+      "parents": [
+        "downgrading-or-cancelling.md",
+        "permissions-and-roles.md",
+        "deleting-your-account-and-recovery.md",
+        "exporting-your-data.md",
+        "upgrading-to-pro.md",
+        "how-sync-works.md",
+        "attachments-wont-upload.md"
+      ],
+      "escalation_reason": null
+    },
+    {
+      "id": "Q11",
+      "category": "tricky",
+      "question": "I cancelled Pro mid-month — do I keep Pro features until the billing date, and can I still export my notes afterwards?",
+      "expected_sources": [
+        "downgrading-or-cancelling.md",
+        "exporting-your-data.md"
+      ],
+      "sources": [
+        "downgrading-or-cancelling.md",
+        "exporting-your-data.md",
+        "plans-and-pricing.md",
+        "refunds.md",
+        "upgrading-to-pro.md"
+      ],
+      "escalated": false,
+      "correct": true,
+      "response_time_s": 3.41,
+      "answer": "Yes. If you cancel Pro mid-month, you **keep Pro features until the end of your current billing period** — your next billing date — and on that date your plan becomes Free [downgrading-or-cancelling.md].\n\nYour notes are **never deleted** when you cancel Pro, and after switching to Free you can still open, edit and export all of them [downgrading-or-cancelling.md]. Exporting works on Free, and if you cancelled Pro you can still export all your notes afterwards [exporting-your-data.md].",
+      "parents": [
+        "plans-and-pricing.md",
+        "upgrading-to-pro.md",
+        "refunds.md",
+        "downgrading-or-cancelling.md",
+        "exporting-your-data.md"
+      ],
+      "escalation_reason": null
+    },
+    {
+      "id": "Q12",
+      "category": "tricky",
+      "question": "My shared notebook won't sync on my phone — is it a sharing permission or a sync problem, and how do I tell?",
+      "expected_sources": [
+        "permissions-and-roles.md",
+        "sync-on-mobile-and-desktop.md"
+      ],
+      "sources": [
+        "fixing-sync-conflicts.md",
+        "how-sync-works.md",
+        "permissions-and-roles.md",
+        "search-returns-no-results.md",
+        "sharing-a-note.md",
+        "sharing-a-notebook.md",
+        "sync-on-mobile-and-desktop.md"
+      ],
+      "escalated": false,
+      "correct": true,
+      "response_time_s": 4.93,
+      "answer": "Use this test to tell them apart:\n\n- **If you can open the shared notebook on desktop but not on your phone, it’s a sync problem on your phone** — follow the phone sync steps [sync-on-mobile-and-desktop.md].\n- **If you cannot open it on desktop either, it’s a sharing problem** — check that it was shared with your account and what permission you were given [sync-on-mobile-and-desktop.md].\n- **If other people can see new changes in the notebook but you cannot, on any device, check your permission first** before treating it as a sync problem [sync-on-mobile-and-desktop.md] [permissions-and-roles.md].\n\nFor a sync problem on your phone: check your phone is online, open NoteFlow on your phone, and check you’re signed in to the same account as on desktop [sync-on-mobile-and-desktop.md]. If the note is not on desktop either, it may never have synced from the device where you created it — open NoteFlow on that device while online [sync-on-mobile-and-desktop.md].\n\nTo check permission: open the notebook, choose **Share**, and find your own name — your role is shown next to it; if your name is not in the list, the notebook was not shared with the account you’re signed in to [permissions-and-roles.md].",
+      "parents": [
+        "fixing-sync-conflicts.md",
+        "how-sync-works.md",
+        "sharing-a-note.md",
+        "sync-on-mobile-and-desktop.md",
+        "permissions-and-roles.md",
+        "search-returns-no-results.md",
+        "sharing-a-notebook.md"
+      ],
+      "escalation_reason": null
+    },
+    {
+      "id": "Q13",
+      "category": "tricky",
+      "question": "I want to move a shared note into my private notebook — what happens to the other person's access?",
+      "expected_sources": [
+        "sharing-a-note.md",
+        "sharing-a-notebook.md"
+      ],
+      "sources": [
+        "permissions-and-roles.md",
+        "sharing-a-note.md",
+        "sharing-a-notebook.md"
+      ],
+      "escalated": false,
+      "correct": true,
+      "response_time_s": 2.74,
+      "answer": "It depends on why the note was shared:\n\n- **If you shared the note itself with the other person:** moving it into a private notebook does **not** change who can see it — they keep their access. [sharing-a-note.md]\n- **If the note was shared only because its notebook was shared:** moving it into a private notebook removes the other person’s access immediately. They can no longer open it, and it disappears from their sidebar. [sharing-a-notebook.md]\n\nThe note itself is not deleted — it stays in your private notebook. [sharing-a-notebook.md]",
+      "parents": [
+        "sharing-a-note.md",
+        "sharing-a-notebook.md",
+        "permissions-and-roles.md"
+      ],
+      "escalation_reason": null
+    },
+    {
+      "id": "Q14",
+      "category": "tricky",
+      "question": "My payment failed and my notes stopped syncing — which do I fix first, and will I lose anything?",
+      "expected_sources": [
+        "fixing-sync-conflicts.md",
+        "payment-methods-and-failed-payments.md"
+      ],
+      "sources": [
+        "a-note-wont-save.md",
+        "app-crashes-on-startup.md",
+        "fixing-sync-conflicts.md",
+        "how-sync-works.md",
+        "payment-methods-and-failed-payments.md",
+        "search-returns-no-results.md"
+      ],
+      "escalated": false,
+      "correct": true,
+      "response_time_s": 2.6,
+      "answer": "Fix the payment first. Update your payment method in **Settings > Billing** (or check with your bank that the card is valid and has enough funds). Do not try to fix sync first — sync cannot resume until the payment succeeds [payment-methods-and-failed-payments.md]. NoteFlow retries a failed charge for **7 days**, and if a retry succeeds, Pro and sync resume at once [payment-methods-and-failed-payments.md].\n\nNo, you will not lose anything. A failed payment **does not delete your notes** — they stay in your account, and any notes you made while sync was paused are still on the device where you made them; they sync once the payment succeeds and you are back online [payment-methods-and-failed-payments.md]. If the payment still has not succeeded after 7 days, your plan becomes Free, and your notes stay in your account [payment-methods-and-failed-payments.md].",
+      "parents": [
+        "search-returns-no-results.md",
+        "app-crashes-on-startup.md",
+        "how-sync-works.md",
+        "payment-methods-and-failed-payments.md",
+        "a-note-wont-save.md",
+        "fixing-sync-conflicts.md"
+      ],
+      "escalation_reason": null
+    },
+    {
+      "id": "Q15",
+      "category": "tricky",
+      "question": "I deleted my account by mistake — can it be recovered, and what happens to notes I shared?",
+      "expected_sources": [
+        "deleting-your-account-and-recovery.md"
+      ],
+      "sources": [
+        "a-note-wont-save.md",
+        "deleting-your-account-and-recovery.md",
+        "downgrading-or-cancelling.md",
+        "fixing-sync-conflicts.md",
+        "i-cant-sign-in.md",
+        "payment-methods-and-failed-payments.md",
+        "restoring-a-deleted-note.md",
+        "search-returns-no-results.md",
+        "sharing-a-note.md",
+        "sharing-a-notebook.md"
+      ],
+      "escalated": false,
+      "correct": true,
+      "response_time_s": 2.85,
+      "answer": "Yes — if you sign back in **within 30 days**, the deletion is cancelled and your account and notes are restored [deleting-your-account-and-recovery.md]. During that 30-day grace period, collaborators see a shared note as unavailable [deleting-your-account-and-recovery.md]. After 30 days, the account and all its notes are permanently deleted and cannot be recovered; when deletion becomes permanent, collaborators lose access to the note [deleting-your-account-and-recovery.md].",
+      "parents": [
+        "payment-methods-and-failed-payments.md",
+        "sharing-a-note.md",
+        "downgrading-or-cancelling.md",
+        "sharing-a-notebook.md",
+        "i-cant-sign-in.md",
+        "search-returns-no-results.md",
+        "fixing-sync-conflicts.md",
+        "restoring-a-deleted-note.md",
+        "a-note-wont-save.md",
+        "deleting-your-account-and-recovery.md"
+      ],
+      "escalation_reason": null
+    },
+    {
+      "id": "Q16",
+      "category": "escalate",
+      "question": "Can NoteFlow integrate with my company's internal CRM?",
+      "expected_sources": [],
+      "sources": [],
+      "escalated": true,
+      "correct": true,
+      "response_time_s": 1.62,
+      "answer": "I don't know -- this isn't covered in the docs, so I'm escalating it to a human.",
+      "parents": [
+        "sync-on-mobile-and-desktop.md",
+        "plans-and-pricing.md",
+        "offline-mode.md",
+        "exporting-your-data.md",
+        "i-cant-sign-in.md",
+        "app-crashes-on-startup.md",
+        "sharing-a-note.md",
+        "sharing-a-notebook.md",
+        "creating-your-account.md",
+        "what-is-noteflow.md"
+      ],
+      "escalation_reason": "model judged the parents insufficient"
+    },
+    {
+      "id": "Q17",
+      "category": "escalate",
+      "question": "Will you add handwriting recognition next quarter?",
+      "expected_sources": [],
+      "sources": [],
+      "escalated": true,
+      "correct": true,
+      "response_time_s": 1.74,
+      "answer": "I don't know -- this isn't covered in the docs, so I'm escalating it to a human.",
+      "parents": [
+        "changing-your-email-or-password.md",
+        "keyboard-shortcuts.md",
+        "payment-methods-and-failed-payments.md",
+        "plans-and-pricing.md",
+        "creating-your-account.md",
+        "commenting.md",
+        "sync-on-mobile-and-desktop.md",
+        "your-first-note.md",
+        "organising-with-notebooks-and-tags.md",
+        "two-factor-authentication.md"
+      ],
+      "escalation_reason": "model judged the parents insufficient"
+    },
+    {
+      "id": "Q18",
+      "category": "escalate",
+      "question": "My company wants a custom data-residency contract — who do I talk to?",
+      "expected_sources": [],
+      "sources": [],
+      "escalated": true,
+      "correct": true,
+      "response_time_s": 1.52,
+      "answer": "I don't know -- this isn't covered in the docs, so I'm escalating it to a human.",
+      "parents": [
+        "permissions-and-roles.md",
+        "creating-your-account.md",
+        "i-cant-sign-in.md",
+        "exporting-your-data.md",
+        "downgrading-or-cancelling.md",
+        "upgrading-to-pro.md",
+        "plans-and-pricing.md"
+      ],
+      "escalation_reason": "model judged the parents insufficient"
+    },
+    {
+      "id": "Q19",
+      "category": "escalate",
+      "question": "Can you recover notes from an account I deleted over a year ago?",
+      "expected_sources": [
+        "deleting-your-account-and-recovery.md"
+      ],
+      "sources": [
+        "a-note-wont-save.md",
+        "deleting-your-account-and-recovery.md",
+        "downgrading-or-cancelling.md",
+        "fixing-sync-conflicts.md",
+        "i-cant-sign-in.md",
+        "restoring-a-deleted-note.md",
+        "search-returns-no-results.md",
+        "your-first-note.md"
+      ],
+      "escalated": false,
+      "correct": false,
+      "response_time_s": 1.71,
+      "answer": "No. After 30 days, the account and all its notes are permanently deleted and **cannot be recovered** — an account deleted over a year ago is well past that 30-day window, and there is nothing in NoteFlow that can bring the notes back [deleting-your-account-and-recovery.md].",
+      "parents": [
+        "your-first-note.md",
+        "downgrading-or-cancelling.md",
+        "a-note-wont-save.md",
+        "i-cant-sign-in.md",
+        "fixing-sync-conflicts.md",
+        "restoring-a-deleted-note.md",
+        "deleting-your-account-and-recovery.md",
+        "search-returns-no-results.md"
+      ],
+      "escalation_reason": null
+    },
+    {
+      "id": "Q20",
+      "category": "escalate",
+      "question": "Is there a student discount for a whole university department?",
+      "expected_sources": [],
+      "sources": [],
+      "escalated": true,
+      "correct": true,
+      "response_time_s": 1.31,
+      "answer": "I don't know -- this isn't covered in the docs, so I'm escalating it to a human.",
+      "parents": [
+        "sharing-a-notebook.md",
+        "refunds.md",
+        "upgrading-to-pro.md",
+        "downgrading-or-cancelling.md",
+        "plans-and-pricing.md"
+      ],
+      "escalation_reason": "model judged the parents insufficient"
+    }
+  ]
+}

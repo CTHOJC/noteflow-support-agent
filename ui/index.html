@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoteFlow Support</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px;
+         margin: 0 auto; padding: 24px 16px 64px; color: #1a1a1a; line-height: 1.5; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.sub { color: #555; margin: 0 0 20px; font-size: 14px; }
+  form { display: flex; gap: 8px; }
+  input[type=text] { flex: 1; padding: 10px 12px; font-size: 15px;
+                     border: 1px solid #bbb; border-radius: 8px; }
+  button { padding: 10px 16px; font-size: 15px; border: 0; border-radius: 8px;
+           background: #1a73e8; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  .chips { margin: 12px 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 13px; padding: 6px 10px; border: 1px solid #ccc;
+          border-radius: 999px; background: #fff; color: #1a1a1a; cursor: pointer; }
+  .msg { border: 1px solid #ddd; border-radius: 10px; padding: 14px 16px;
+         margin: 12px 0; white-space: pre-wrap; }
+  .msg.q { background: #f2f6fe; border-color: #c9dafc; }
+  .msg.a { background: #fff; }
+  .msg.escalated { border-color: #e0a800; background: #fff8e1; }
+  .banner { font-weight: 600; margin-bottom: 6px; }
+  .meta { font-size: 13px; color: #555; margin-top: 10px; }
+  .sources { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .src { font-size: 13px; padding: 4px 9px; border: 1px solid #bbb;
+         border-radius: 6px; background: #fff; color: #1a1a1a; cursor: pointer; }
+  .src-panel { margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px; }
+  .src-panel pre { white-space: pre-wrap; font-size: 13px; max-height: 320px;
+                   overflow: auto; background: #f7f7f7; padding: 10px;
+                   border-radius: 6px; margin: 6px 0 0; }
+  .vote { margin-top: 10px; display: flex; gap: 6px; align-items: center; }
+  .vote button { background: #f0f0f0; color: #1a1a1a; padding: 5px 10px;
+                 font-size: 13px; }
+  .vote .thanks { font-size: 13px; color: #555; }
+  .error { color: #b00020; }
+</style>
+</head>
+<body>
+<h1>NoteFlow Support</h1>
+<p class="sub">Ask about NoteFlow. Answers come only from the 29 NoteFlow docs,
+with a citation for each key claim. If the docs don&rsquo;t cover it, the
+agent says so and escalates to a human instead of guessing.</p>
+
+<form id="ask-form">
+  <input id="q" type="text" autocomplete="off"
+         placeholder="Ask a question, e.g. What payment methods does NoteFlow accept?">
+  <button id="send" type="submit">Ask</button>
+</form>
+
+<div class="chips" id="chips"></div>
+<div id="chat"></div>
+
+<script>
+const SAMPLES = [
+  "What payment methods does NoteFlow accept?",
+  "What happens to my notes when I cancel Pro?",
+  "Can NoteFlow integrate with my company's internal CRM?"
+];
+const chat = document.getElementById("chat");
+const input = document.getElementById("q");
+const sendBtn = document.getElementById("send");
+
+const chipsEl = document.getElementById("chips");
+SAMPLES.forEach(s => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.textContent = s;
+  b.onclick = () => { input.value = s; ask(s); };
+  chipsEl.appendChild(b);
+});
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+async function ask(question) {
+  if (!question.trim()) return;
+  input.value = "";
+  sendBtn.disabled = true;
+
+  const qDiv = el("div", "msg q", question);
+  chat.appendChild(qDiv);
+  const aDiv = el("div", "msg a", "Thinking…");
+  chat.appendChild(aDiv);
+  aDiv.scrollIntoView({ block: "end" });
+
+  let data;
+  try {
+    const res = await fetch("/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question })
+    });
+    data = await res.json();
+    if (!res.ok) throw new Error(data.detail || ("HTTP " + res.status));
+  } catch (e) {
+    aDiv.textContent = "";
+    aDiv.appendChild(el("div", "error",
+      "Could not get an answer: " + e.message +
+      " — start the server with OPENAI_API_KEY set for real answers."));
+    sendBtn.disabled = false;
+    return;
+  }
+
+  aDiv.textContent = "";
+  if (data.escalated) {
+    aDiv.classList.add("escalated");
+    aDiv.appendChild(el("div", "banner",
+      "⬆ Escalated to a human — this isn’t covered in the docs."));
+  }
+  aDiv.appendChild(el("div", null, data.answer));
+
+  if (data.sources && data.sources.length) {
+    const srcWrap = el("div", "sources");
+    const panel = el("div", "src-panel");
+    panel.style.display = "none";
+    data.sources.forEach(src => {
+      const b = el("button", "src", "📄 " + src);
+      b.type = "button";
+      b.onclick = async () => {
+        const r = await fetch("/docs/" + encodeURIComponent(src));
+        panel.style.display = "block";
+        panel.textContent = "";
+        panel.appendChild(el("strong", null, src));
+        const pre = el("pre", null, r.ok ? await r.text()
+          : "Could not load " + src);
+        panel.appendChild(pre);
+        panel.scrollIntoView({ block: "nearest" });
+      };
+      srcWrap.appendChild(b);
+    });
+    aDiv.appendChild(srcWrap);
+    aDiv.appendChild(panel);
+  }
+  if (data.response_time_s !== undefined) {
+    aDiv.appendChild(el("div", "meta",
+      "Answered in " + data.response_time_s + "s" +
+      (data.escalated && data.reason ? " · " + data.reason : "")));
+  }
+
+  const vote = el("div", "vote");
+  vote.appendChild(el("span", null, "Was this helpful?"));
+  const up = el("button", null, "👍 Yes");
+  const down = el("button", null, "👎 No");
+  up.type = "button"; down.type = "button";
+  const sendVote = async (v) => {
+    up.disabled = true; down.disabled = true;
+    try {
+      await fetch("/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question, answer: data.answer, sources: data.sources || [],
+          escalated: !!data.escalated, vote: v
+        })
+      });
+      vote.appendChild(el("span", "thanks", "Thanks — logged."));
+    } catch (e) { /* feedback is best-effort; the answer stands */ }
+  };
+  up.onclick = () => sendVote("up");
+  down.onclick = () => sendVote("down");
+  vote.appendChild(up); vote.appendChild(down);
+  aDiv.appendChild(vote);
+
+  sendBtn.disabled = false;
+  aDiv.scrollIntoView({ block: "end" });
+}
+
+document.getElementById("ask-form").addEventListener("submit", e => {
+  e.preventDefault();
+  ask(input.value);
+});
+</script>
+</body>
+</html>
