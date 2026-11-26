@@ -112,6 +112,7 @@ helper) + local Ollama `nomic-embed-text` embeddings, Milvus Lite,
 | First real run | 13.3% (2/15) | 100% (5/5) | 11.94s |
 | After retrieval tuning | 66.7% (10/15) | 80% (4/5) | 2.46s |
 | After widening to top 10 parents | **100% (15/15)** | **80% (4/5)** | **2.35s** |
+| After account-recovery escalation rule | **100% (15/15)** | **100% (5/5)** | **2.67s** |
 
 What changed between the runs: dropped the search_query/search_document
 prefixes (they hurt), stripped the Phase 1 draft boilerplate from
@@ -138,6 +139,17 @@ the 30-day recovery window, so the model's "no" is defensible; the
 golden set marks it escalate because the agent cannot verify that
 specific account. Offline fake-embedder numbers from earlier are not
 real results and are not published here.
+
+The Q19 miss was closed 2026-11-26 with a prompt rule, not a label
+change: when a question is about recovering a specific deleted account
+and the excerpts say recovery is no longer possible for it (past the
+30-day window), the agent escalates instead of giving a final "cannot
+be recovered" verdict; recovery the excerpts say is still possible is
+answered normally. The rule is scoped to accounts, not deleted notes,
+so Q8 (restore a deleted note) and Q15 (account deleted by mistake,
+recovery still possible) still answer correctly. Re-running the real
+eval after the rule: 100% correct citations (15/15), 100% correctly
+escalated (5/5), mean 2.67s — no wrong rows.
 
 ## Decisions (confirmed 2026-11-16)
 

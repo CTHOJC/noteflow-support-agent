@@ -9,7 +9,13 @@ deterministic and easy to evaluate.
 Escalation happens when:
 - no parent clears the similarity threshold, or
 - the retrieved parents do not cover the question (the model says so by
-  replying with the literal token ESCALATE).
+  replying with the literal token ESCALATE), or
+- the question is about recovering a specific deleted account and the
+  excerpts say recovery is no longer possible for it (past the 30-day
+  window) -- the agent must not give a final "cannot be recovered"
+  verdict about a specific account; a human checks it instead.
+  (Recovery that the excerpts say is still possible is answered
+  normally; this rule is about accounts, not deleted notes.)
 
 Every Q&A is appended to data/qa_log.jsonl for later review.
 """
@@ -39,6 +45,14 @@ using ONLY the documentation excerpts below. Rules:
 - If the excerpts do not contain the answer, do not guess and do not use
   your own knowledge. Reply with exactly this token and nothing else:
   ESCALATE
+- Account recovery is special: if the question is about recovering a
+  specific deleted account (or the notes in it), and the excerpts say
+  recovery is no longer possible for that account -- for example the
+  30-day window has passed -- do not give a final "cannot be recovered"
+  verdict yourself. Reply with exactly: ESCALATE. A human must check
+  the account. Only answer directly when the excerpts say recovery is
+  still possible (for example within the 30-day window). This rule is
+  about accounts, not about restoring a deleted note.
 - Keep the answer short and direct. Quote exact numbers, limits and prices
   from the excerpts (e.g. 25 MB, $8/month, 14 days) -- never invent them.
 - Answer in the same language as the user's question.

@@ -79,6 +79,24 @@ function el(tag, cls, text) {
   return n;
 }
 
+// Minimal inline-Markdown rendering for answers: **bold**, *italic*,
+// `code`. Answers come from the model, so escape HTML first and only
+// then add formatting — never insert raw answer text as HTML.
+function escapeHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function renderInlineMd(s) {
+  const code = [];
+  let t = escapeHtml(s).replace(/`([^`\n]+)`/g, (_, c) => {
+    code.push(c);
+    return "\u0000" + (code.length - 1) + "\u0000";
+  });
+  t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+       .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
+  t = t.replace(/\u0000(\d+)\u0000/g, (_, i) => "<code>" + code[+i] + "</code>");
+  return t;
+}
+
 async function ask(question) {
   if (!question.trim()) return;
   input.value = "";
@@ -114,7 +132,9 @@ async function ask(question) {
     aDiv.appendChild(el("div", "banner",
       "⬆ Escalated to a human — this isn’t covered in the docs."));
   }
-  aDiv.appendChild(el("div", null, data.answer));
+  const ans = el("div");
+  ans.innerHTML = renderInlineMd(data.answer);
+  aDiv.appendChild(ans);
 
   if (data.sources && data.sources.length) {
     const srcWrap = el("div", "sources");
